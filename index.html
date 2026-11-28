@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suzanne's Bistro – Christmas Cake Collection</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+  :root {
+    --cream: #f1e9c9;
+    --paper: #fbf6e6;
+    --green: #1f3d2b;
+    --burgundy: #8b1e2d;
+    --gold: #b08d3c;
+    --gold-light: #e3c878;
+    --ink-light: #f6efdc;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0; background: var(--cream); color: var(--green);
+    font-family: Lora, Georgia, serif; font-weight: 500; line-height: 1.5;
+  }
+  a { color: var(--burgundy); }
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; margin: 0; }
+
+  .frame {
+    max-width: 880px; margin: 1.25rem auto; padding: 2.25rem 1.5rem;
+    background: var(--cream); border: 6px solid var(--green); position: relative;
+  }
+  .frame::before {
+    content: ""; position: absolute; inset: 10px; border: 1px solid var(--gold); pointer-events: none;
+  }
+  .frame > * { position: relative; }
+
+  .hero { text-align: center; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 2.75rem); color: var(--burgundy); line-height: 1.15; }
+  .tagline { font-style: italic; font-size: 1.2rem; margin: .5rem 0 1rem; }
+
+  .rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 1rem 0; }
+  .rule i { display: block; width: 90px; height: 1px; background: var(--gold); }
+  .rule b { display: block; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+
+  .offer {
+    background: var(--gold-light); border: 2px solid var(--burgundy);
+    outline: 1px solid var(--gold); outline-offset: 3px;
+    padding: .75rem 1.25rem; margin: 1.25rem auto 0; max-width: 520px; color: #5e1019;
+  }
+  .offer .eyebrow { font-weight: 700; letter-spacing: .16em; font-size: .85rem; color: var(--burgundy); }
+  .offer .big { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.6rem; color: var(--burgundy); letter-spacing: .04em; line-height: 1.2; }
+  .offer .small { font-weight: 700; }
+
+  h2.section { text-align: center; font-size: 1.7rem; color: var(--burgundy); margin-bottom: .5rem; }
+
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: 1rem 0; }
+  .filters button {
+    font: inherit; font-weight: 600; background: transparent; color: var(--green);
+    border: 1.5px solid var(--gold); border-radius: 999px; padding: .4rem 1rem; cursor: pointer;
+  }
+  .filters button.active { background: var(--green); color: var(--ink-light); border-color: var(--green); }
+
+  .hd, .row {
+    display: flex; align-items: flex-end; padding: 0 12px;
+  }
+  .hd {
+    padding-bottom: 8px; border-bottom: 3px double var(--green);
+    font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: .95rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--burgundy);
+  }
+  .row {
+    min-height: 44px; padding-top: 8px; padding-bottom: 6px; font-size: 1.15rem;
+    border-bottom: 1.5px solid var(--gold);
+  }
+  .row:nth-child(4n), .row:nth-child(4n+1) { background: rgba(176, 141, 60, .13); }
+  .row:nth-child(even) { border-bottom-style: dotted; }
+  .c-name { flex: 1; margin-right: 18px; font-weight: 600; font-size: 1.25rem; }
+  .c-size { width: 110px; margin-right: 18px; }
+  .c-price { width: 110px; text-align: right; font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 1.25rem; color: var(--burgundy); }
+  .cat-label { display: none; }
+  .hidden { display: none !important; }
+
+  .notes { display: grid; gap: .75rem; margin: 1.5rem auto 0; max-width: 520px; }
+  .notes div { display: flex; align-items: center; gap: 12px; }
+  .notes span.d { flex: none; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+
+  .cta {
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    margin: 1.75rem auto 0; max-width: 560px; min-height: 64px; padding: .75rem 1rem;
+    background: var(--burgundy); border: 2px solid var(--gold); outline: 1px solid var(--burgundy);
+    outline-offset: 3px; color: var(--ink-light); text-align: center;
+    font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 1.3rem; letter-spacing: .05em;
+  }
+  .cta:hover { background: #6d1622; }
+
+  form { display: grid; gap: 1rem; margin-top: 1rem; }
+  .row2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: 1rem; }
+  input, select, textarea {
+    font: inherit; font-weight: 500; padding: .6rem .7rem; color: var(--green);
+    background: var(--paper); border: 1.5px solid var(--gold); border-radius: 6px; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus, .filters button:focus-visible, .cta:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+  .form-btn {
+    justify-self: center; font: inherit; font-family: "Playfair Display", Georgia, serif; font-weight: 600;
+    font-size: 1.15rem; background: var(--green); color: var(--ink-light); border: 2px solid var(--gold);
+    padding: .65rem 1.75rem; border-radius: 6px; cursor: pointer;
+  }
+  .error { color: var(--burgundy); font-weight: 700; display: none; }
+  .error.show { display: block; }
+  .summary {
+    white-space: pre-wrap; background: var(--paper); border: 1.5px dashed var(--gold);
+    border-radius: 8px; padding: 1rem; display: none; font-family: inherit;
+  }
+  .summary.show { display: block; }
+  .actions { display: none; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .actions.show { display: flex; }
+  .actions a, .actions button {
+    font: inherit; font-weight: 600; padding: .5rem 1.1rem; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--burgundy); background: var(--burgundy); color: var(--ink-light); text-decoration: none;
+  }
+  .actions button { background: transparent; color: var(--burgundy); }
+
+  .visit { text-align: center; font-size: 1.05rem; }
+  footer { text-align: center; font-size: .9rem; margin: 1.25rem auto 2rem; max-width: 880px; padding: 0 1rem; }
+
+  @media (max-width: 560px) {
+    .frame { border-width: 4px; padding: 1.5rem 1rem; }
+    .c-size { width: 70px; }
+    .c-price { width: 80px; }
+    .row { font-size: 1rem; }
+    .c-name { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<main class="frame hero" id="top">
+  <h1>Christmas Cake Collection</h1>
+  <p class="tagline">Handmade for Your Christmas Table</p>
+  <div class="rule"><i></i><b></b><i></i></div>
+
+  <div class="offer">
+    <div class="eyebrow">CHRISTMAS EARLY-BIRD OFFER</div>
+    <div class="small">A LITTLE HOLIDAY JOY! &middot; <span style="font-weight:600">Pre-order by 10 December</span></div>
+    <div class="big">FREE MINI BROWNIE BOX</div>
+    <div class="small">On orders above &#8377;1,000</div>
+    <div style="font-style:italic;font-size:.95rem">Celebrate Christmas with something extra sweet!</div>
+  </div>
+</main>
+
+<main class="frame" id="menu">
+  <h2 class="section">Our Cakes</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter cakes"></div>
+
+  <div class="hd"><span class="c-name">Cake</span><span class="c-size">Size</span><span class="c-price">Price</span></div>
+  <div id="menu-rows"></div>
+</main>
+
+<main class="frame" id="order">
+  <h2 class="section">Place Your Order</h2>
+  <p class="visit" style="margin:0">Pre-book 72 hours ahead. Pickup is also available.</p>
+
+  <form id="order-form" novalidate>
+    <div class="row2">
+      <label>Your name
+        <input name="name" autocomplete="name" required>
+      </label>
+      <label>Phone number
+        <input name="phone" type="tel" autocomplete="tel" required>
+      </label>
+    </div>
+    <div class="row2">
+      <label>Cake
+        <select name="cake" id="cake-select"></select>
+      </label>
+      <label>Size
+        <select name="size">
+          <option>1 kg</option>
+          <option>&frac12; kg</option>
+        </select>
+      </label>
+      <label>Quantity
+        <select name="qty">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+        </select>
+      </label>
+    </div>
+    <div class="row2">
+      <label>Collection date
+        <input name="date" type="date" required>
+      </label>
+      <label>Delivery address (if needed)
+        <input name="address" autocomplete="street-address">
+      </label>
+    </div>
+    <label>Notes (message on cake, dietary needs)
+      <textarea name="notes" rows="3"></textarea>
+    </label>
+
+    <div class="error" id="error" role="alert">Please fill in your name, phone number and collection date.</div>
+    <button type="submit" class="form-btn">Create order message</button>
+
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <div class="actions" id="actions">
+      <a id="wa-btn" target="_blank" rel="noopener" href="#">Send on WhatsApp</a>
+      <button type="button" id="copy-btn">Copy message</button>
+    </div>
+  </form>
+
+  <a class="cta" id="order-cta" target="_blank" rel="noopener" href="#order" aria-label="Order on WhatsApp">
+    WhatsApp Us to Place Your Order
+  </a>
+</main>
+
+<main class="frame visit" id="visit">
+  <h2 class="section">Find Us</h2>
+  <div class="rule"><i></i><b></b><i></i></div>
+  <p style="margin:0 0 .5rem"><strong>Suzanne's Bistro</strong>, Kolenchery</p>
+  <p style="margin:0 0 .5rem"><a href="https://maps.google.com/?q=Suzanne%27s+Bistro+Kolenchery" target="_blank" rel="noopener">Open in Google Maps</a></p>
+  <p style="margin:0">WhatsApp: +91 94007 46954</p>
+</main>
+
+<footer>&copy; <span id="year"></span> Suzanne's Bistro. Made fresh, made with love.</footer>
+
+<script>
+  // ---- Business details. Edit here. ----
+  const BUSINESS = {
+    name: "Suzanne's Bistro",
+    whatsapp: "919400746954" // country code + number, digits only
+  };
+
+  // Each row is one cake in one size, same as the flyer
+  const MENU = [
+    { name: "Plum Cake",   category: "Classic", size: "1 kg",   price: 1200 },
+    { name: "Plum Cake",   category: "Classic", size: "½ kg",   price: 550 },
+    { name: "Carrot Cake", category: "Fruity",  size: "1 kg",   price: 600 },
+    { name: "Carrot Cake", category: "Fruity",  size: "½ kg",   price: 300 },
+    { name: "Ghee Cake",   category: "Classic", size: "1 kg",   price: 900 },
+    { name: "Ghee Cake",   category: "Classic", size: "½ kg",   price: 450 },
+    { name: "Brownies",    category: "Chocolate", size: "1 kg", price: 1200 },
+    { name: "Brownies",    category: "Chocolate", size: "½ kg", price: 600 },
+    { name: "Butter Cake", category: "Classic", size: "1 kg",   price: 800 },
+    { name: "Butter Cake", category: "Classic", size: "½ kg",   price: 400 }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = n => "₹" + n.toLocaleString("en-IN");
+
+  // Filters
+  const cats = ["All", ...new Set(MENU.map(m => m.category))];
+  const filtersEl = document.getElementById("filters");
+  const rowsEl = document.getElementById("menu-rows");
+
+  function renderRows(cat) {
+    const list = cat === "All" ? MENU : MENU.filter(m => m.category === cat);
+    rowsEl.innerHTML = list.map(m => `
+      <div class="row">
+        <span class="c-name">${esc(m.name)}</span>
+        <span class="c-size">${esc(m.size)}</span>
+        <span class="c-price">${fmt(m.price)}</span>
+      </div>`).join("");
+  }
+
+  filtersEl.innerHTML = cats.map(c =>
+    `<button type="button" data-cat="${esc(c)}" class="${c === "All" ? "active" : ""}" aria-pressed="${c === "All"}">${esc(c)}</button>`
+  ).join("");
+  filtersEl.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    filtersEl.querySelectorAll("button").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    renderRows(btn.dataset.cat);
+  });
+  renderRows("All");
+
+  // Cake choices in the form
+  const uniqueCakes = [...new Set(MENU.map(m => m.name))];
+  document.getElementById("cake-select").innerHTML =
+    uniqueCakes.map(n => `<option>${esc(n)}</option>`).join("") + "<option>Not sure, please advise</option>";
+
+  // Order form
+  const form = document.getElementById("order-form");
+  const errorEl = document.getElementById("error");
+  const summaryEl = document.getElementById("summary");
+  const actionsEl = document.getElementById("actions");
+  let lastMessage = "";
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form).entries());
+    if (!d.name.trim() || !d.phone.trim() || !d.date) {
+      errorEl.classList.add("show");
+      summaryEl.classList.remove("show");
+      actionsEl.classList.remove("show");
+      return;
+    }
+    errorEl.classList.remove("show");
+    lastMessage =
+`Hello ${BUSINESS.name}! 🎄
+I'd like to pre-order a cake.
+
+Cake: ${d.cake}
+Size: ${d.size}
+Quantity: ${d.qty}
+Collection date: ${d.date}
+Delivery address: ${d.address || "Not needed"}
+Name: ${d.name}
+Phone: ${d.phone}
+Notes: ${d.notes || "None"}`;
+    summaryEl.textContent = lastMessage;
+    summaryEl.classList.add("show");
+    const link = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lastMessage)}`;
+    document.getElementById("wa-btn").href = link;
+    document.getElementById("order-cta").href = link;
+    actionsEl.classList.add("show");
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", async e => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(lastMessage);
+      btn.textContent = "Copied!";
+    } catch (err) {
+      btn.textContent = "Copy not available";
+    }
+    setTimeout(() => (btn.textContent = "Copy message"), 2000);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
